@@ -90,3 +90,6 @@ lint/tmp/
 # OS-specific
 .DS_Store
 Thumbs.db
+
+# Personal Claude Code settings
+.claude/settings.local.json
