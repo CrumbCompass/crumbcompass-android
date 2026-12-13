@@ -4,10 +4,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
         android:name=".CrumbCompassApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:label="CrumbCompass"
-        android:supportsRtl="true"
-        android:usesCleartextTraffic="true">
+        android:supportsRtl="true">
         <activity
             android:name=".MainActivity"
             android:exported="true">

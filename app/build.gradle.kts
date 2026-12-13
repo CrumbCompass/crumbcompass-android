@@ -14,7 +14,8 @@ android {
         applicationId = "com.crumbcompass.android"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
+        // CI release builds pass a growing number (Play rejects a reused versionCode).
+        versionCode = System.getenv("ANDROID_VERSION_CODE")?.toInt() ?: 1
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -24,6 +25,20 @@ android {
 
         // Backend API URL configuration
         buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000\"")
+    }
+
+    signingConfigs {
+        // Release signing comes from CI secrets (.github/workflows/release-play.yml).
+        // Without them a release build is unsigned, which is all the PR checks need.
+        val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+        if (!keystorePath.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -42,6 +57,7 @@ android {
         }
 
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -68,6 +84,13 @@ android {
 
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.3"
+    }
+
+    lint {
+        // Errors fail CI; warnings are listed in the report only.
+        abortOnError = true
+        checkDependencies = false
+        htmlReport = true
     }
 
     packaging {

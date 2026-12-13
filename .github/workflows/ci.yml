@@ -1,0 +1,42 @@
+name: CI
+
+# Lint, unit tests and debug + release builds on every PR and push to master.
+# Linux runner only: Android needs no macOS minutes.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # Fails if gradle/wrapper/gradle-wrapper.jar isn't an official Gradle release.
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+      # Android lint (errors fail), JVM unit tests, a debug APK and an unsigned,
+      # minified release APK (catches R8 problems before a store release does).
+      - run: ./gradlew --no-daemon lintDebug testDebugUnitTest assembleDebug assembleRelease
+      - name: upload lint and test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports
+          path: app/build/reports/
+          retention-days: 7

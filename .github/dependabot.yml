@@ -1,0 +1,23 @@
+# Dependabot version updates (security updates are an org setting, see crumbcompass-docs CI.md).
+# Weekly, grouped, so there is one PR per ecosystem instead of one per package.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # One PR, so Kotlin and the Compose compiler move together.
+      gradle:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]

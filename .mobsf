@@ -1,0 +1,7 @@
+---
+# mobsfscan settings (security.yml).
+- ignore-rules:
+    # StrandHogg 2.0 only affects apps targeting SDK < 29. targetSdk is 34, but it is
+    # set in app/build.gradle.kts, which mobsfscan doesn't read: it sees no <uses-sdk>
+    # in the source manifest and assumes SDK 26.
+    - android_task_hijacking2
