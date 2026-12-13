@@ -20,8 +20,22 @@ All code is under `app/src/main/java/com/crumbcompass/android/`:
 | `di/` | Hilt modules |
 | `ui/` | Compose screens, view models and theme |
 
+## Commands
+
+JDK 17 and the Android SDK (Android Studio installs both).
+
+- `./gradlew assembleDebug`: build a debug APK.
+- `./gradlew testDebugUnitTest`: JVM unit tests (`app/src/test/`).
+- `./gradlew lintDebug`: Android lint; errors fail.
+
+**Checks before a PR:** `./gradlew lintDebug testDebugUnitTest assembleDebug assembleRelease` (CI runs the same in `.github/workflows/ci.yml`).
+
+CI also runs `.github/workflows/security.yml` on every PR: `osv-scanner` (known vulnerabilities in the release dependencies), `mobsfscan` (MobSF's mobile security rules; ignored rules and why are in `.mobsf`) and `gitleaks` (secrets in the whole history). All must pass.
+
+`.github/workflows/release-play.yml` uploads a signed bundle to Google Play. It is manual and stays off until the repo variable `ANDROID_RELEASE_ENABLED` is `true` (setup: crumbcompass-docs `CI.md`).
+
 ## Pitfalls
 
-- **There is no Gradle wrapper in the repo** (`gradlew`, `gradle/wrapper/`), so `./gradlew build` doesn't work from a clone yet. Adding the wrapper is the first task when Android work starts.
 - Models must match `../crumbcompass-backend/app/schemas/`. The scaffold predates several backend changes, so expect drift.
-- Checks: none yet. Once the wrapper exists: `./gradlew lint test assembleDebug`, here and in CI.
+- **Plain HTTP is debug-only** (`app/src/debug/res/xml/network_security_config.xml`, for the local backend at `10.0.2.2`). Staging and release builds are HTTPS only.
+- **Release builds are minified (R8).** Gson maps JSON by field name, so keep `app/proguard-rules.pro` covering `data/model/`; CI's `assembleRelease` catches R8 errors, not runtime reflection bugs.

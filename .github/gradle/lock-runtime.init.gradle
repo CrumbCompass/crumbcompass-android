@@ -1,0 +1,8 @@
+// CI only (security.yml): turns on dependency locking so that
+// `dependencies --write-locks` writes app/gradle.lockfile for osv-scanner.
+// The lockfile is not committed.
+allprojects {
+    dependencyLocking {
+        lockAllConfigurations()
+    }
+}
