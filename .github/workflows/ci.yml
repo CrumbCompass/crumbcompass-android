@@ -1,12 +1,12 @@
 name: CI
 
-# Lint, unit tests and debug + release builds on every PR and push to master.
+# Lint, unit tests and debug + release builds on every PR and push to main.
 # Linux runner only: Android needs no macOS minutes.
 
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
