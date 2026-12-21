@@ -4,6 +4,8 @@ Android app for CrumbCompass: Kotlin, Jetpack Compose + MVVM, Hilt, Retrofit, ta
 
 @../crumbcompass-docs/claude/WORKFLOW.md
 
+**Public repo: nothing attack-relevant.** Never put secrets, login details (usernames, login mechanics, lockout limits, code windows), internal IDs (Supabase, Render, Vercel, Cloudflare), the alert topic, database roles or hosts, or any config that maps out how to attack production in a file, commit message, PR or issue. Secret *names* are fine, values never. Details go in the private `crumbcompass-docs`; link to them by name. Full rule: `crumbcompass-docs/claude/WORKFLOW.md`.
+
 ## Status: out of scope until v1.0 launches
 
 This is an early scaffold (models, API service, auth, theme). v1.0 is the website and backend only. **Don't start work here unless a human asks for it.** If a task elsewhere seems to need an Android change, note it in the PR instead.
