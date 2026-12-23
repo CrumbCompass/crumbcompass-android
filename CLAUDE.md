@@ -32,7 +32,7 @@ JDK 17 and the Android SDK (Android Studio installs both).
 
 **Checks before a PR:** `./gradlew lintDebug testDebugUnitTest assembleDebug assembleRelease` (CI runs the same in `.github/workflows/ci.yml`).
 
-CI also runs `.github/workflows/security.yml` on every PR: `osv-scanner` (known vulnerabilities in the release dependencies), `mobsfscan` (MobSF's mobile security rules; ignored rules and why are in `.mobsf`) and `gitleaks` (secrets in the whole history). All must pass.
+CI also runs `.github/workflows/security.yml` on every PR: `osv-scanner` (known vulnerabilities in the release dependencies), `mobsfscan` (MobSF's mobile security rules; ignored rules and why are in `.mobsf`) and `gitleaks` (secrets in the whole history). All must pass. `.gitleaks.toml` adds our own rules (hard-coded passwords, Supabase/Vercel/Render/Cloudflare ids, alert-topic URLs): a hit fails the PR. Move the value to a secret or repo variable; the rules are general patterns, so never put an exact value in one.
 
 `.github/workflows/release-play.yml` uploads a signed bundle to Google Play. It is manual and stays off until the repo variable `ANDROID_RELEASE_ENABLED` is `true` (setup: crumbcompass-docs `CI.md`).
 
