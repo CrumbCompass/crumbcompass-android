@@ -386,7 +386,7 @@ See [app/build.gradle.kts](app/build.gradle.kts) for exact versions.
 
 ## 📧 Contact
 
-- **Email**: s224572@dtu.dk
+- **Email**: support@crumbcompass.dk
 - **GitHub**: [@MortenBeck](https://github.com/MortenBeck)
 - **Organization**: [CrumbCompass](https://github.com/CrumbCompass)
 
